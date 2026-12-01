@@ -5,5 +5,7 @@
   <!-- Six chassis joints plus yaw/pitch; shooter and actuator calibration are not simulated. -->
   <rosparam param="rm_manual/controllers_list/main_controllers">[controllers/chassis_controller, controllers/gimbal_controller]</rosparam>
   <rosparam param="rm_manual/controllers_list/calibration_controllers">[]</rosparam>
+  <!-- The shared Manual YAML leaves this empty; XML-RPC cannot load YAML null. -->
+  <rosparam param="rm_manual/gimbal_calibration">[]</rosparam>
   <node name="rm_manual" pkg="rm_manual" type="rm_manual" output="screen"/>
 </launch>

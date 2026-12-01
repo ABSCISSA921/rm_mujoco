@@ -1,0 +1,5 @@
+<library path="lib/libcontact_sampling_plugin">
+  <class name="rm_mujoco/ContactSamplingPlugin" type="rm_mujoco::ContactSamplingPlugin" base_class_type="mujoco_ros::MujocoPlugin">
+    <description>Test-only aligned physical-step CSV recorder; never supplies controller feedback.</description>
+  </class>
+</library>

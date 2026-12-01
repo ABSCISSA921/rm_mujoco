@@ -107,5 +107,6 @@
     <!-- Other tools can request additional information be placed here -->
     <mujoco_ros_control plugin="${prefix}/rm_robot_hw_sim_plugins.xml"/>
     <mujoco_ros plugin="${prefix}/mujoco_plugins.xml"/>
+    <mujoco_ros plugin="${prefix}/tests/contact_sampling_plugins.xml"/>
   </export>
 </package>

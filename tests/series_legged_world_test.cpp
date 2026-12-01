@@ -71,7 +71,7 @@ double collisionHeight(const mjModel* model, const mjData* data, double x, doubl
   const mjtNum position[] = { x, y, 2. }, direction[] = { 0., 0., -1. };
   const mjtByte groups[] = { 1, 0, 0, 1, 0, 0 }; // Floor plus collision, excluding the visual STL.
   int hit = -1;
-  const double distance = mj_ray(model, data, position, direction, groups, 1, -1, &hit);
+  const double distance = mj_ray(model, data, position, direction, groups, 1, -1, &hit, nullptr);
   if (hit < 0) throw std::runtime_error("Terrain ray missed floor");
   return 2. - distance;
 }

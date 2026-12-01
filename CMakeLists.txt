@@ -249,6 +249,9 @@ install(DIRECTORY launch config models worlds
 
 if(CATKIN_ENABLE_TESTING)
   find_package(rostest REQUIRED)
+  # Do not preload the RobotHWSim plugin as a dependency under a different class_loader owner.
+  add_library(contact_sampling_plugin tests/contact_sampling_plugin.cpp src/leg_spring.cpp)
+  target_link_libraries(contact_sampling_plugin ${catkin_LIBRARIES})
   catkin_add_gtest(series_legged_world_test tests/series_legged_world_test.cpp)
   target_compile_definitions(series_legged_world_test PRIVATE RM_MUJOCO_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
   target_link_libraries(series_legged_world_test ${catkin_LIBRARIES})
